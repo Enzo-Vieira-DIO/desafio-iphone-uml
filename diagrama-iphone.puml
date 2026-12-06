@@ -1,0 +1,47 @@
+@startuml
+
+title Diagrama de Classes - iPhone UML (Desafio DIO)
+
+interface ReprodutorMusical {
+    +tocar(): void
+    +pausar(): void
+    +selecionarMusica(musica: String): void
+}
+
+interface AparelhoTelefonico {
+    +ligar(numero: String): void
+    +atender(): void
+    +iniciarCorreioVoz(): void
+}
+
+interface NavegadorInternet {
+    +exibirPagina(url: String): void
+    +adicionarNovaAba(): void
+    +atualizarPagina(): void
+}
+
+class iPhone {
+    +tocar(): void
+    +pausar(): void
+    +selecionarMusica(musica: String): void
+    +ligar(numero: String): void
+    +atender(): void
+    +iniciarCorreioVoz(): void
+    +exibirPagina(url: String): void
+    +adicionarNovaAba(): void
+    +atualizarPagina(): void
+}
+
+iPhone ..|> ReprodutorMusical
+iPhone ..|> AparelhoTelefonico
+iPhone ..|> NavegadorInternet
+
+note right of iPhone
+    Implementa as 3 interfaces
+    representando os papéis do iPhone:
+    - Reprodutor Musical
+    - Aparelho Telefônico
+    - Navegador na Internet
+end note
+
+@enduml
